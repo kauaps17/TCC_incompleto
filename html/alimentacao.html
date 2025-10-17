@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Diário Nutricional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/alimentacao.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-utensils"></i> Meu Diário Nutricional</h1>
+            <div class="date-navigation">
+                <button class="nav-btn" id="prev-day"><i class="fas fa-chevron-left"></i></button>
+                <div class="date-display" id="current-date">20/06/2023</div>
+                <button class="nav-btn" id="next-day"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <main class="main-content">
+                <div class="meal-section">
+                    <h2 class="meal-title"><i class="fas fa-coffee"></i> Café da Manhã</h2>
+                    <div class="food-list" id="breakfast-list">
+                        <!-- Itens serão adicionados dinamicamente -->
+                        <div class="empty-state">
+                            <i class="fas fa-utensils"></i>
+                            <p>Nenhum alimento registrado</p>
+                        </div>
+                    </div>
+                    <button class="add-food-btn" data-meal="breakfast"><i class="fas fa-plus"></i> Adicionar Alimento</button>
+                </div>
+
+                <div class="meal-section">
+                    <h2 class="meal-title"><i class="fas fa-utensils"></i> Almoço</h2>
+                    <div class="food-list" id="lunch-list">
+                        <div class="empty-state">
+                            <i class="fas fa-utensils"></i>
+                            <p>Nenhum alimento registrado</p>
+                        </div>
+                    </div>
+                    <button class="add-food-btn" data-meal="lunch"><i class="fas fa-plus"></i> Adicionar Alimento</button>
+                </div>
+
+                <div class="meal-section">
+                    <h2 class="meal-title"><i class="fas fa-moon"></i> Jantar</h2>
+                    <div class="food-list" id="dinner-list">
+                        <div class="empty-state">
+                            <i class="fas fa-utensils"></i>
+                            <p>Nenhum alimento registrado</p>
+                        </div>
+                    </div>
+                    <button class="add-food-btn" data-meal="dinner"><i class="fas fa-plus"></i> Adicionar Alimento</button>
+                </div>
+
+                <div class="meal-section">
+                    <h2 class="meal-title"><i class="fas fa-apple-alt"></i> Lanches</h2>
+                    <div class="food-list" id="snacks-list">
+                        <div class="empty-state">
+                            <i class="fas fa-utensils"></i>
+                            <p>Nenhum alimento registrado</p>
+                        </div>
+                    </div>
+                    <button class="add-food-btn" data-meal="snacks"><i class="fas fa-plus"></i> Adicionar Alimento</button>
+                </div>
+            </main>
+
+            <aside class="sidebar">
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-chart-pie"></i> Resumo Nutricional</h3>
+                    <div class="nutrition-summary">
+                        <div class="macro-item">
+                            <div class="macro-label">Calorias</div>
+                            <div class="macro-value" id="total-calories">0</div>
+                            <div class="macro-progress">
+                                <div class="progress-bar" id="calories-bar"></div>
+                            </div>
+                            <div class="macro-goal">de 2000 kcal</div>
+                        </div>
+                        <div class="macro-item">
+                            <div class="macro-label">Proteínas</div>
+                            <div class="macro-value" id="total-protein">0g</div>
+                            <div class="macro-progress">
+                                <div class="progress-bar" id="protein-bar"></div>
+                            </div>
+                            <div class="macro-goal">30% da dieta</div>
+                        </div>
+                        <div class="macro-item">
+                            <div class="macro-label">Carboidratos</div>
+                            <div class="macro-value" id="total-carbs">0g</div>
+                            <div class="macro-progress">
+                                <div class="progress-bar" id="carbs-bar"></div>
+                            </div>
+                            <div class="macro-goal">50% da dieta</div>
+                        </div>
+                        <div class="macro-item">
+                            <div class="macro-label">Gorduras</div>
+                            <div class="macro-value" id="total-fat">0g</div>
+                            <div class="macro-progress">
+                                <div class="progress-bar" id="fat-bar"></div>
+                            </div>
+                            <div class="macro-goal">20% da dieta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-tint"></i> Hidratação</h3>
+                    <div class="water-tracker">
+                        <div class="water-controls">
+                            <button class="water-btn" id="decrease-water"><i class="fas fa-minus"></i></button>
+                            <div class="water-amount">
+                                <span id="water-count">0</span> ml
+                            </div>
+                            <button class="water-btn" id="increase-water"><i class="fas fa-plus"></i></button>
+                        </div>
+                        <div class="water-progress">
+                            <div class="progress-bar" id="water-bar"></div>
+                        </div>
+                        <div class="water-goal">Meta: <span id="water-goal">2000</span> ml</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-bolt"></i> Adição Rápida</h3>
+                    <div class="quick-add">
+                        <button class="quick-btn" data-food="Ovo" data-grams="50" data-calories="70" data-carbs="0.5" data-protein="6" data-fat="5">
+                            Ovo (50g)
+                        </button>
+                        <button class="quick-btn" data-food="Peito de Frango" data-grams="100" data-calories="165" data-carbs="0" data-protein="31" data-fat="3.6">
+                            Frango (100g)
+                        </button>
+                        <button class="quick-btn" data-food="Arroz Branco" data-grams="100" data-calories="130" data-carbs="28" data-protein="2.7" data-fat="0.3">
+                            Arroz (100g)
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Modal para adicionar alimentos -->
+        <div class="modal" id="food-modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3>Adicionar Alimento</h3>
+                <form id="food-form">
+                    <input type="hidden" id="current-meal">
+                    <div class="form-group">
+                        <label for="food-name">Nome do Alimento</label>
+                        <input type="text" id="food-name" placeholder="Ex: Arroz integral" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="food-grams">Quantidade (gramas)</label>
+                        <input type="number" id="food-grams" min="1" value="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="food-calories">Calorias (kcal)</label>
+                        <input type="number" id="food-calories" min="0" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="food-protein">Proteínas (g)</label>
+                            <input type="number" id="food-protein" min="0" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="food-carbs">Carboidratos (g)</label>
+                            <input type="number" id="food-carbs" min="0" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="food-fat">Gorduras (g)</label>
+                            <input type="number" id="food-fat" min="0" step="0.1" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">Adicionar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/alimentacao.js"></script>
+</body>
+</html>

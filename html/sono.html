@@ -1,0 +1,117 @@
+<div class="sleep-container">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/sono.css">
+    
+    <div class="sleep-tracker">
+        <div class="tracker-header">
+            <h2><i class="fas fa-moon"></i> Monitoramento de Sono</h2>
+            <div class="date-navigation">
+                <button id="prev-day"><i class="fas fa-chevron-left"></i></button>
+                <span id="current-date">Hoje</span>
+                <button id="next-day"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="sleep-controls">
+            <button id="start-sleep" class="sleep-btn">
+                <i class="fas fa-bed"></i> Iniciar Sono
+            </button>
+            <button id="end-sleep" class="sleep-btn" disabled>
+                <i class="fas fa-bell"></i> Finalizar Sono
+            </button>
+            <button id="add-manual" class="sleep-btn secondary">
+                <i class="fas fa-plus-circle"></i> Adicionar Manualmente
+            </button>
+        </div>
+
+        <div class="sleep-stats">
+            <div class="stat-cards">
+                <div class="stat-card">
+                    <div class="stat-value" id="sleep-duration">--:--</div>
+                    <div class="stat-label">Duração</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="sleep-quality">--</div>
+                    <div class="stat-label">Qualidade</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="sleep-deep">--%</div>
+                    <div class="stat-label">Sono Profundo</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="sleep-wakeups">--</div>
+                    <div class="stat-label">Vezes Acordou</div>
+                </div>
+            </div>
+
+            <div class="sleep-phase-chart">
+                <canvas id="sleep-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="sleep-history">
+            <h3><i class="fas fa-history"></i> Histórico de Sono</h3>
+            
+            <div class="history-filters">
+                <button class="filter-btn active" data-range="week">Esta Semana</button>
+                <button class="filter-btn" data-range="month">Este Mês</button>
+                <button class="filter-btn" data-range="all">Todo Período</button>
+            </div>
+            
+            <div class="history-list" id="sleep-history">
+                <div class="empty-state">
+                    <i class="fas fa-cloud-moon"></i>
+                    <p>Nenhum registro de sono encontrado</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para adição manual -->
+        <div class="modal" id="manual-sleep-modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3><i class="fas fa-plus-circle"></i> Adicionar Sono Manualmente</h3>
+                
+                <form id="manual-sleep-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sleep-date">Data</label>
+                            <input type="date" id="sleep-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sleep-time">Hora de Dormir</label>
+                            <input type="time" id="sleep-time" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="wake-time">Hora de Acordar</label>
+                            <input type="time" id="wake-time" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sleep-quality-input">Qualidade (1-10)</label>
+                            <input type="number" id="sleep-quality-input" min="1" max="10" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sleep-notes">Observações</label>
+                        <textarea id="sleep-notes" placeholder="Ex: Acordei 2 vezes durante a noite..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> Salvar Registro
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="sair">
+    <a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Sair</a>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/js/sono.js"></script>
